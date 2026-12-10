@@ -24,6 +24,7 @@ set(YRShell_Application_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/utility/IntervalTimer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/utility/Sliceable.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/utility/BufferedSerial.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/utility/print.c
 )
 
 # Link directories setup
