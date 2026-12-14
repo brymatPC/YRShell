@@ -2387,7 +2387,10 @@ void YRShellInterpreter::popState() {
     }
 }
 void YRShellInterpreter::fillPadInternal( char c) {
-    uint16_t i, j;
+    uint16_t i;
+#ifdef INPUT_BUFFER_EDITING
+    uint16_t j;
+#endif
     if( c == '\r' || c == '\n') {
         for( i = 0; i < m_padCount; i++ ) {
             if( m_Pad[ i] != ' ' && m_Pad[ i] != '\t') {
