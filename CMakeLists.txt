@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
+project(yrshell)
+
 # Enable CMake support for ASM and C languages
 enable_language(CXX C ASM)
 

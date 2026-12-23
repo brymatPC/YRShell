@@ -23,15 +23,8 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/utility
 )
 
-
-# Disable no c support in cpp files
-target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
-    "$<$<COMPILE_LANGUAGE:CXX>:-Wno-non-c-typedef-for-linkage;>"
-)
-
 target_compile_definitions(yrshell PUBLIC
     # Add user defined symbols
-    PLATFORM_STM32_VSCODE
     DEBUG_LOG_BUFFER_SIZE=1024
 )
 
