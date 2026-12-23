@@ -1,5 +1,4 @@
 
-#include "DebugLog.h"
 #include "YRShellInterpreter.h"
 #include "compile/compiledDictionary.h"
 #include "print.h"
@@ -449,7 +448,6 @@ YRShellInterpreter::YRShellInterpreter() {
 	m_saveptr = NULL;
 	m_state = YRSHELL_NOT_INITIALIZED;
 	m_token = NULL;
-    m_log = NULL;
 	m_topOfStack = 0;
     m_requestUseAuxQueues = false;
     m_requestUseMainQueues = false;
@@ -1734,9 +1732,6 @@ bool YRShellInterpreter::isIdle( ) {
 void YRShellInterpreter::slice(void) {
     char c;
     if( m_lastUseAuxQueues != m_useAuxQueues) {
-        if( m_log != NULL) {
-            m_log->print( __FILE__, __LINE__, 0x80000000, m_lastUseAuxQueues, m_useAuxQueues, "YRShellInterpreter_slice: m_lastUseAuxQueues, m_useAuxQueues"  );
-        }
         m_lastUseAuxQueues = m_useAuxQueues;
     }
     if( ( (m_Outq->free() < (m_Outq->size()/2)) || (m_AuxOutq->free() < (m_AuxOutq->size()/2)) ) && m_state != YRSHELL_WAIT_FOR_OUTPUT_SPACE && m_state != YRSHELL_OUTPUT&& m_state != YRSHELL_OUTPUT_STR) {
