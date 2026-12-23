@@ -102,7 +102,7 @@ public:
  
 The function numbers along with the dictionary mask are used as tokens by the interpreters to call C code. Staticall declared in most applications.
 */
-typedef struct {
+struct FunctionEntry {
     const uint16_t m_functionNumber;    /**< The funtion number. One of the following enums: YRShellInterpreter::SI_CC_functions, YRShell::S_CC_functions, or MyYRShell::SE_CC_functions */
     const char *M_functionName;         /**< The text string which is the name of the function. */
     
@@ -110,7 +110,7 @@ typedef struct {
     inline bool isMatch( const char* name) const { return !strcmp(M_functionName, name); } /**< If the entry matches the name. */
     inline uint16_t getFunctionNumber( void) const { return m_functionNumber; } /**< The function token for this function. */
     inline const char* getName( void) const { return M_functionName; } /**< The text name for this function. */
-}  FunctionEntry;
+};
 
 /** \brief Dictionary to map native functions.
  
