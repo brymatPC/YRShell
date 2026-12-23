@@ -14,12 +14,13 @@ enable_language(CXX C ASM)
 add_executable(${CMAKE_PROJECT_NAME})
 
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    ../src/main.c
+    ../src/main.cpp
 )
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     ${CMAKE_SOURCE_DIR}/examples/YRShell_STM32/src
+    ${CMAKE_SOURCE_DIR}/utility
 )
 
 
