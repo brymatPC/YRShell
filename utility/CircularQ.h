@@ -41,7 +41,7 @@ public:
 	virtual uint16_t free(void) {return 0;};
 	virtual bool valueAvailable(uint16_t = 1) {return false;};
 	virtual bool spaceAvailable(uint16_t = 1) {return false;};
-	virtual TYPE get(void) {return TYPE(0);};
+	virtual TYPE get(void) {return TYPE{0};};
 	virtual bool put(TYPE) {return false;};
 	virtual TYPE* getBuffer(void) {return 0;};
 	virtual TYPE* getLinearReadBuffer(void) {return 0;};
@@ -318,7 +318,7 @@ public:
 	 Returns the next item in the queue. valueAvailable() should always be called first.
 	 */
 	TYPE get(void) {
-		TYPE rc = TYPE(0);
+		TYPE rc = TYPE{0};
 		uint16_t newTail;
 		if (m_head != m_tail) {
 			rc = m_buf[m_tail];
