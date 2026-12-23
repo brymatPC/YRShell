@@ -3,13 +3,9 @@
 
 #include "HardwareSpecific.h"
 
-
-// #define INPUT_BUFFER_EDITING
-//#define YRSHELL_INTERPRETER_FLOATING_POINT
-
-
 #ifndef YRSHELL_VERSION
-#define YRSHELL_VERSION "\rYRShell Version 0.2 " // make sure this string length is less than YRShell outq size
+// make sure this string length is less than YRShell outq size
+#define YRSHELL_VERSION "\rYRShell v0.9.0 "
 #endif
 
 typedef enum {
