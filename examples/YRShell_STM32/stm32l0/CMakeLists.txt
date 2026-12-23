@@ -32,10 +32,18 @@ target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
 target_compile_definitions(yrshell PUBLIC
     # Add user defined symbols
     PLATFORM_STM32_VSCODE
+    DEBUG_LOG_BUFFER_SIZE=1024
 )
-#get_target_property(YRSHELL_INCLUDES stm32cubemx INCLUDE_DIRECTORIES)
+
 target_include_directories(yrshell PRIVATE
     ${CMAKE_SOURCE_DIR}/examples/YRShell_STM32/src
+)
+
+# Remove wrong libob.a library dependency when using cpp files
+list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)
+
+target_link_libraries(${CMAKE_PROJECT_NAME}
+    yrshell
 )
 
 # Validate that STM32CubeMX code is compatible with C standard

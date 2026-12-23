@@ -38,6 +38,13 @@ target_include_directories(yrshell PRIVATE
     ${CMAKE_SOURCE_DIR}/examples/YRShell_STM32/src
 )
 
+# Remove wrong libob.a library dependency when using cpp files
+list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)
+
+target_link_libraries(${CMAKE_PROJECT_NAME}
+    yrshell
+)
+
 # Validate that STM32CubeMX code is compatible with C standard
 if((CMAKE_C_STANDARD EQUAL 90) OR (CMAKE_C_STANDARD EQUAL 99))
     message(ERROR "Generated code requires C11 or higher")
