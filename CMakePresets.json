@@ -1,0 +1,49 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "default",
+            "hidden": true,
+            "generator": "Ninja",
+            "cacheVariables": {}
+        },
+        {
+            "name": "default_STM32",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "toolchainFile": "${sourceDir}/examples/YRShell_STM32/cmake/starm-clang.cmake",
+            "cacheVariables": {
+                "CMAKE_MAKE_PROGRAM": "C:/Users/Bryan/AppData/Local/stm32cube/bundles/ninja/1.13.2+st.1/bin/ninja.exe",
+                "CMAKE_C_COMPILER": "C:/Users/Bryan/AppData/Local/stm32cube/bundles/st-arm-clang/23.1.0+st.1/bin/starm-clang.exe",
+                "CMAKE_CXX_COMPILER": "C:/Users/Bryan/AppData/Local/stm32cube/bundles/st-arm-clang/23.1.0+st.1/bin/starm-clang++.exe",
+                "CMAKE_CXX_FLAGS": "-DPLATFORM_STM32_VSCODE",
+                "CMAKE_C_FLAGS": "-DPLATFORM_STM32_VSCODE",
+                "USE_STM32_INCLUDE": "ON"
+            }
+        },
+        {
+            "name": "Debug_STM32",
+            "inherits": "default_STM32",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "Release_STM32",
+            "inherits": "default_STM32",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "Debug_STM32",
+            "configurePreset": "Debug_STM32"
+        },
+        {
+            "name": "Release_STM32",
+            "configurePreset": "Release_STM32"
+        }
+    ]
+}
